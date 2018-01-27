@@ -1,0 +1,28 @@
+### Performance
+* 0-RTT CONNECT tunnel
+* Throughput vs CPU benchmarks
+* AutoFDO build (?)
+* CPU/memory Profiling (?)
+
+### Usability
+* Upstream HAProxy bug fixes
+* Network change notifier (properly report errors and disconnect when the underlying network doesn't work. How does it perform when Trojan client restarts or Trojan server restarts?)
+* Documentation
+* Minimize checkout/build time
+
+### Security
+* HTTP/2 padding
+* TLS signature verification (Check ClientHello with Wireshark.)
+* Traffic pattern verification (Log packet lengths with Wireshark. Chromium sends stuff to fixed addresses at *.google.com before doing anything - generates predictable patterns.)
+* Network stack parameters verification (Does Trojan use the same parameters as Chromium? What parameters are there?)
+* Connection rotation? (How long is a typical h2 connection? Ensure Trojan connections are not significantly longer.)
+* PKI management
+* OpenSSL vs BoringSSL ciphers
+
+### Additional Features
+* Trojan server (to replace Squid)
+* QUIC mode ([proxy client code](https://chromium-review.googlesource.com/c/chromium/src/+/858603), [reverse proxy server code](https://chromium-review.googlesource.com/c/chromium/src/+/677880))
+* Cross-platform builds
+* Trojan client: route with gfwlist
+* Trojan client: status server (like chrome://net-internals/#sockets, for debugging)
+* HPACK compression for TLS headers
