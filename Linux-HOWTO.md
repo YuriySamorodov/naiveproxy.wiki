@@ -1,24 +1,13 @@
-## Build prerequisites (Ubuntu 16.04 LTS xenial)
-
-* python2, clang (>= 5.0), llvm (>= 5.0), lld (>= 5.0), ninja-build (>= 7.0), pkg-config, libnss3-dev, libevent-dev, libnss3-tools
-
-To get clang 5.0+, see https://apt.llvm.org. Or pull new LLVM packages from later Ubuntu releases like this:
-```
-/etc/apt/sources.list.d/bionic.list:
-deb http://cn.archive.ubuntu.com/ubuntu/ bionic main restricted universe multiverse
-
-/etc/apt/preferences.d/bionic:
-Package: *
-Pin: release n=bionic
-Pin-Priority: 50
-```
-
 ## Build
 
+* Prerequisites (Ubuntu 16.04 LTS xenial):
+  * python2, gcc, ninja-build (>= 1.7), pkg-config, libnss3-dev, libevent-dev, libnss3-tools
+
+(If you are behind the GFW, `export ALL_PROXY=socks5h://127.0.0.1:1080` first.)
 ```
-git clone https://github.com/klzgrad/naiveproxy.git
+git clone -b 63.0.3239.132 --single-branch https://github.com/klzgrad/naiveproxy.git
 cd naiveproxy
-git checkout 63.0.3239.132
+./get-clang.sh
 ./build.sh
 ```
 
@@ -27,7 +16,7 @@ git checkout 63.0.3239.132
 On your local machine (in the git repository)
 ```
 ./make-test-certs.sh
-# Trust the test CA
+# Trusts the test CA
 certutil -d "sql:$HOME/.pki/nssdb" -A -t C,, -n 'Test Root CA' -i ca.pem
 scp example.pem.* <server_ip>:/tmp
 ssh <server_ip>
