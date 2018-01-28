@@ -20,16 +20,28 @@ git clone https://github.com/klzgrad/naiveproxy.git
 cd naiveproxy
 git checkout 63.0.3239.132
 ./build.sh
-./make-test-certs.sh
 ```
 
-## Install
+## Configure certificates
 
-On your remote server, set up Squid (4.x), HAProxy (1.8+).
+On your local machine (in the git repository)
+```
+./make-test-certs.sh
+# Trust the test CA
+certutil -d "sql:$HOME/.pki/nssdb" -A -t C,, -n 'Test Root CA' -i ca.pem
+scp example.pem.* <server_ip>:/tmp
+ssh <server_ip>
+sudo mkdir -p /etc/haproxy/certs
+sudo mv /tmp/example.pem.* /etc/haproxy/certs
+```
+
+## Set up remote servers
+
+On your remote machine, install Squid (4.x), HAProxy (1.8+).
 
 (Unfortunately right now you need to build HAProxy 1.8.3 with a patch. See https://github.com/klzgrad/naiveproxy/wiki/HAProxy-1.8-HTTP-2-bugs.)
 
-* /etc/squid/squid.conf (full text here):
+* Use the following as `/etc/squid/squid.conf`:
 ```
 http_port 127.0.0.1:3128
 http_access allow localhost
@@ -40,7 +52,7 @@ access_log /dev/null
 pinger_enable off
 dns_v4_first on
 ```
-* /etc/haproxy/haproxy.cfg (append to the existing file):
+* Append the following to `/etc/haproxy/haproxy.cfg`:
 ```
 frontend haproxy_tls
 	# From https://github.com/cloudflare/sslconfig
@@ -55,8 +67,8 @@ backend proxy
 backend masquerade
 	server nginx 127.0.0.1:80
 ```
-* Trust the test CA: `certutil -d "sql:$HOME/.pki/nssdb" -A -t C,, -n 'Test Root CA' -i ca.pem`
-* Move `example.pem.{ecdsa,rsa}` to `/etc/haproxy/certs`.
+
+Restart the servers.
 
 ## Run
 
