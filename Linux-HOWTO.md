@@ -45,13 +45,11 @@ dns_v4_first on
 frontend haproxy_tls
 	# From https://github.com/cloudflare/sslconfig
 	bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1 curves X25519:P-256:P-384:P-224:P-521 ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
-	acl http_2 fc_http_major eq 2
 	acl auth_ok hdr(proxy-authorization),bytes(6),b64dec -m str AzureDiamond:hunter2
-	use_backend proxy if auth_ok http_2
+	use_backend proxy if auth_ok
 	default_backend masquerade
 
 backend proxy
-	http-request del-header proxy-authorization
 	server squid 127.0.0.1:3128
 
 backend masquerade
