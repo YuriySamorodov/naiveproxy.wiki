@@ -29,7 +29,7 @@ On your remote server, set up Squid (4.x), HAProxy (1.8+).
 
 (Unfortunately right now you need to build HAProxy 1.8.3 with a patch. See https://github.com/klzgrad/naiveproxy/wiki/HAProxy-1.8-HTTP-2-bugs.)
 
-* /etc/squid/squid.conf:
+* /etc/squid/squid.conf (full text here):
 ```
 http_port 127.0.0.1:3128
 http_access allow localhost
@@ -40,7 +40,7 @@ access_log /dev/null
 pinger_enable off
 dns_v4_first on
 ```
-* /etc/haproxy/haproxy.cfg:
+* /etc/haproxy/haproxy.cfg (append to the existing file):
 ```
 frontend haproxy_tls
 	# From https://github.com/cloudflare/sslconfig
