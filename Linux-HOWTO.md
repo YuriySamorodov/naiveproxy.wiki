@@ -33,15 +33,10 @@ On your remote server, set up Squid (4.x), HAProxy (1.8+).
 ```
 http_port 127.0.0.1:3128
 http_access allow localhost
-http_access deny all
-
 cache deny all
 cache_dir null /tmp
 cache_log /dev/null
 access_log /dev/null
-
-forwarded_for delete
-via off
 pinger_enable off
 dns_v4_first on
 ```
