@@ -5,7 +5,7 @@
 
 (If you are behind the GFW, `export ALL_PROXY=socks5h://127.0.0.1:1080` first.)
 ```
-git clone -b 63.0.3239.132 --single-branch https://github.com/klzgrad/naiveproxy.git
+git clone -b 64.0.3282.119 --single-branch https://github.com/klzgrad/naiveproxy.git
 cd naiveproxy
 ./get-clang.sh
 ./build.sh
