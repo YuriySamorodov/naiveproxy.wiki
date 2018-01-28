@@ -3,7 +3,7 @@
 * Prerequisites (Ubuntu 16.04 LTS xenial):
   * python2, gcc, ninja-build (>= 1.7), pkg-config, libnss3-dev, libevent-dev, libnss3-tools
 
-(If you are behind the GFW, `export ALL_PROXY=socks5h://127.0.0.1:1080` first.)
+(If you are behind the GFW, `export ALL_PROXY=socks5h://127.0.0.1:1080` first so curl can work.)
 ```
 git clone -b 64.0.3282.119 --single-branch https://github.com/klzgrad/naiveproxy.git
 cd naiveproxy
@@ -19,9 +19,6 @@ On your local machine (in the git repository)
 # Trusts the test CA
 certutil -d "sql:$HOME/.pki/nssdb" -A -t C,, -n 'Test Root CA' -i ca.pem
 scp example.pem.* <server_ip>:/tmp
-ssh <server_ip>
-sudo mkdir -p /etc/haproxy/certs
-sudo mv /tmp/example.pem.* /etc/haproxy/certs
 ```
 
 ## Set up remote servers
@@ -30,18 +27,13 @@ On your remote machine, install Squid (4.x), HAProxy (1.8+).
 
 (Unfortunately right now you need to build HAProxy 1.8.3 with a patch. See https://github.com/klzgrad/naiveproxy/wiki/HAProxy-1.8-HTTP-2-bugs.)
 
-* Use the following as `/etc/squid/squid.conf`:
+* HAProxy
 ```
-http_port 127.0.0.1:3128
-http_access allow localhost
-cache deny all
-cache_dir null /tmp
-cache_log /dev/null
-access_log /dev/null
-pinger_enable off
-dns_v4_first on
+sudo apt-get install haproxy=1.8.3-1+h2fixes
+sudo mkdir -p /etc/haproxy/certs
+sudo mv /tmp/example.pem.* /etc/haproxy/certs
 ```
-* Append the following to `/etc/haproxy/haproxy.cfg`:
+Then append the following to `/etc/haproxy/haproxy.cfg`:
 ```
 frontend haproxy_tls
 	# From https://github.com/cloudflare/sslconfig
@@ -57,7 +49,25 @@ backend masquerade
 	server nginx 127.0.0.1:80
 ```
 
-Restart the servers.
+* Squid
+
+Use the following as `/etc/squid/squid.conf`:
+```
+http_port 127.0.0.1:3128
+http_access allow localhost
+cache deny all
+cache_dir null /tmp
+cache_log /dev/null
+access_log /dev/null
+pinger_enable off
+dns_v4_first on
+```
+
+Restart the servers:
+```
+sudo /etc/init.d/squid restart
+sudo /etc/init.d/haproxy restart
+```
 
 ## Run
 
