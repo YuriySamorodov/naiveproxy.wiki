@@ -30,4 +30,6 @@ sudo mkdir -p /etc/chromium/policies/managed
 echo '{ "MaxConnectionsPerProxy": 99 }' | sudo tee /etc/chromium/policies/managed/proxy.json
 ```
 
+99 is the maximum maximum allowed by Chromium. You are recommended to use an ad-blocker to save on connections.
+
 For Chrome or other OSes, see [[1]](https://www.chromium.org/administrators/policy-templates) [[2]](https://www.chromium.org/administrators/policy-list-3#MaxConnectionsPerProxy).
