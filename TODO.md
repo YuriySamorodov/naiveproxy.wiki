@@ -12,7 +12,7 @@
 
 ### Security
 * HTTP/2 padding
-* TLS signature verification (Check ClientHello with Wireshark.)
+* TLS signature verification (Check ClientHello with Wireshark. Chromium-shell browsers?)
 * Traffic pattern verification (Log packet lengths with Wireshark. Chromium sends stuff to fixed addresses at *.google.com before doing anything - generates predictable patterns.)
 * Network stack parameters verification (Does Trojan use the same parameters as Chromium? What parameters are there?)
 * Connection rotation? (How long is a typical h2 connection? Ensure Trojan connections are not significantly longer.)
