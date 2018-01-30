@@ -38,7 +38,7 @@ Then append the following to `/etc/haproxy/haproxy.cfg`:
 frontend haproxy_tls
 	# From https://github.com/cloudflare/sslconfig
 	bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1 curves X25519:P-256:P-384:P-224:P-521 ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
-	acl auth_ok hdr(proxy-authorization),bytes(6),b64dec -m str AzureDiamond:hunter2
+	acl auth_ok hdr(proxy-authorization),bytes(6),b64dec -m str user:pass
 	use_backend proxy if auth_ok
 	default_backend masquerade
 
@@ -72,7 +72,7 @@ sudo /etc/init.d/haproxy restart
 ## Run
 
 ```
-./out/Release/naive_client --proxy=https://AzureDiamond:hunter2@<server_ip> --log
+./out/Release/naive_client --proxy=https://user:pass@<server_ip> --log
 ```
 
 Now `curl -v --proxy socks5h://127.0.0.1:1080 google.com` should work.
