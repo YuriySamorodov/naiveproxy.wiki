@@ -1,7 +1,7 @@
 ## Build
 
 * Prerequisites (Ubuntu 16.04 LTS xenial):
-  * python2, gcc, ninja-build (>= 1.7), pkg-config, libnss3-dev, libevent-dev, libnss3-tools
+  * python2, g++, ninja-build (>= 1.7), pkg-config, libnss3-dev, libevent-dev, libnss3-tools
 
 (If you are behind the GFW, `export ALL_PROXY=socks5h://127.0.0.1:1080` first so curl can work.)
 ```
