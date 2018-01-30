@@ -3,20 +3,22 @@
 HTTP/2 uses a single connection per host. Most of TCP tuning is no longer needed.
 
 * Use a kernel as new as possible.
-* Use BBR congestion control (recommended, client-side).
+* Use BBR congestion control (recommended).
 ```
 sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
 ```
-* Turn off `tcp_slow_start_after_idle` (optional, client-side). This affects persistent single connection performance slightly.
+* Turn off `tcp_slow_start_after_idle` (optional). This affects persistent single connection performance slightly.
 ```
 sudo sysctl -w net.ipv4.tcp_slow_start_after_idle=0
 ```
 
 That's it!
 
+The above two options are not important at server side, so it's OK if you cannot set them.
+
 Do not turn on TCP Fast Open. Its Linux implementation is too conservative to be useful, and its usage is rare in practice thus creating a distinct traffic feature.
 
-References: [[1]](https://hpbn.co/building-blocks-of-tcp/) [[2]](https://github.com/http2/http2-spec/wiki/Ops)
+References: [[1]](https://hpbn.co/building-blocks-of-tcp/) [[2]](https://github.com/http2/http2-spec/wiki/Ops).
 
 ## Chromium
 
