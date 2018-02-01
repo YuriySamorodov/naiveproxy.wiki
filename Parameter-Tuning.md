@@ -7,7 +7,7 @@ HTTP/2 uses a single connection per host. Most of TCP tuning is no longer needed
 ```
 sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
 ```
-* Turn off `tcp_slow_start_after_idle` (optional). This affects persistent single connection performance slightly.
+* Turn off `tcp_slow_start_after_idle` (optional). This improves persistent single connection performance slightly.
 ```
 sudo sysctl -w net.ipv4.tcp_slow_start_after_idle=0
 ```
