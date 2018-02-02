@@ -1,5 +1,5 @@
 ### Performance
-* ~~0-RTT CONNECT tunnel~~
+* ~~0-RTT CONNECT tunnel~~ (Done)
 * Throughput vs CPU benchmarks
 * ~~AutoFDO build (?)~~ (too tricky to deploy)
 * CPU/memory Profiling (?)
@@ -8,7 +8,7 @@
 * Upstream HAProxy bug fixes
 * Network change notifier (properly report errors and disconnect when the underlying network doesn't work. How does it perform when Naive client restarts or Naive server restarts?)
 * Documentation
-* ~~Minimize checkout/build time~~
+* ~~Minimize checkout/build time~~ (Done)
 
 ### Security
 * HTTP/2 padding
