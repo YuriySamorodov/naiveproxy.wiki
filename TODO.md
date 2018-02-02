@@ -1,7 +1,7 @@
 ### Performance
 * ~~0-RTT CONNECT tunnel~~
 * Throughput vs CPU benchmarks
-* AutoFDO build (?)
+* ~~AutoFDO build (?)~~ (too tricky to deploy)
 * CPU/memory Profiling (?)
 
 ### Usability
