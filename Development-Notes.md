@@ -10,7 +10,7 @@ https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/c
 
 ```
 git checkout import-tools
-./make-min-sources.sh <version>
+./make-min-source.sh <version>
 ```
 (Creates a branch at `chromium-<version>`)
 
@@ -18,6 +18,6 @@ git checkout import-tools
 
 (In Chromium source tree root directory)
 ```
-clang-format --style=file -i net/tools/trojan/*
-./third_party/depot_tools/cpplint.py net/tools/trojan/*
+clang-format --style=file -i net/tools/naive/*
+./third_party/depot_tools/cpplint.py net/tools/naive/*
 ```
