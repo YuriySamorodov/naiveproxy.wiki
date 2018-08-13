@@ -2,8 +2,10 @@ HAProxy 1.8 has several HTTP/2 bugs.
 
 * [tune.h2.initial-window-size not applied to connection windows](https://www.mail-archive.com/haproxy@formilux.org/msg28768.html)
 * [h2 connection flow-control window leaks](https://www.mail-archive.com/haproxy@formilux.org/msg28780.html)
-* [h2 DATA padding ignored in flow control](https://www.mail-archive.com/haproxy@formilux.org/msg28781.html)
-* [h2 sending RSTs in response to RSTs](https://www.mail-archive.com/haproxy@formilux.org/msg28791.html)
+* [h2 DATA padding ignored in flow control](https://www.mail-archive.com/haproxy@formilux.org/msg28781.html) (Fixed by "h2: properly account for DATA padding in flow control")
+* [h2 sending RSTs in response to RSTs](https://www.mail-archive.com/haproxy@formilux.org/msg28791.html) (Fixed by "h2: ensure we can never send an RST_STREAM in response to an RST_STREAM")
+
+The first two bugs make long h2 connections unusable. h2 CONNECT tunnels use multiple h2 streams inside an h2 connection, requiring the h2 connection to be persistent.
 
 This patch is needed on top of 1.8.3.
 ```diff
