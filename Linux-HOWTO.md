@@ -23,7 +23,7 @@ scp example.pem.* <server_ip>:/tmp
 
 ## Set up remote servers
 
-On your remote machine, install Squid (4.x), HAProxy (1.8+).
+On your remote machine, install HAProxy (1.8+).
 
 * HAProxy
 ```
@@ -46,29 +46,23 @@ backend masquerade
 	server nginx 127.0.0.1:80
 ```
 
-* Squid
 
-Use the following as `/etc/squid/squid.conf`:
+Restart the server:
 ```
-http_port 127.0.0.1:3128
-http_access allow localhost
-cache deny all
-cache_log /dev/null
-access_log /dev/null
-pinger_enable off
-dns_v4_first on
-```
-
-Restart the servers:
-```
-sudo /etc/init.d/squid restart
 sudo /etc/init.d/haproxy restart
 ```
 
 ## Run
 
+Local:
 ```
-./out/Release/naive_client --proxy=https://user:pass@<server_ip> --log
+./out/Release/naive --proxy=https://user:pass@<server_ip> --log
 ```
 
-Now `curl -v --proxy socks5h://127.0.0.1:1080 google.com` should work.
+Remote:
+```
+./out/Release/naive --proto=http --port=3128 --log
+```
+
+
+Now locally `curl -v --proxy socks5h://127.0.0.1:1080 google.com` should work.
