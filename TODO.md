@@ -5,22 +5,22 @@
 * CPU/memory Profiling (?)
 
 ### Usability
-* Upstream HAProxy bug fixes
+* ~~Upstream HAProxy bug fixes~~ (Done)
 * Network change notifier (properly report errors and disconnect when the underlying network doesn't work. How does it perform when Naive client restarts or Naive server restarts?)
 * Documentation
 * ~~Minimize checkout/build time~~ (Done)
 
 ### Security
-* HTTP/2 padding
+* ~~HTTP/2 padding~~ (Done)
 * TLS signature verification (Check ClientHello with Wireshark. Chromium-shell browsers?)
 * Traffic pattern verification (Log packet lengths with Wireshark. Chromium sends stuff to fixed addresses at *.google.com before doing anything - generates predictable patterns.)
 * Network stack parameters verification (Does Naive use the same parameters as Chromium? What parameters are there?)
 * Connection rotation? (How long is a typical h2 connection? Ensure Naive connections are not significantly longer.)
-* PKI management
-* OpenSSL vs BoringSSL ciphers
+* ~~PKI management~~
+* ~~OpenSSL vs BoringSSL ciphers~~
 
 ### Additional Features
-* Naive server (to replace Squid)
+* ~~Naive server (to replace Squid)~~ (Done)
 * QUIC mode ([proxy client code](https://chromium-review.googlesource.com/c/chromium/src/+/858603), [reverse proxy server code](https://chromium-review.googlesource.com/c/chromium/src/+/677880))
 * Cross-platform builds
 * Naive client: route with gfwlist
