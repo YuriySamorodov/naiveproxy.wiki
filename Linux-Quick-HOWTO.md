@@ -17,14 +17,11 @@ Copy `example.pem.{rsa,ecdsa}` to `/etc/haproxy/certs/` on server.
 Append the following to `/etc/haproxy/haproxy.cfg`:
 
 ```
-userlist users
-        user user insecure-password pass
-
 frontend haproxy_tls
         # From https://github.com/cloudflare/sslconfig
         bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1 curves X25519:P-256:P-384:P-224:P-521 ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
         option http-use-proxy-header
-        acl auth_ok http_auth(users)
+        acl auth_ok hdr(proxy-authorization) -m str "Basic Og=="
         acl login base_beg login.test
         http-request auth if login !auth_ok
         http-request redirect location https://google.com if login auth_ok
@@ -38,7 +35,7 @@ backend masquerade
         server nginx 127.0.0.1:80
 ```
 
-Without credentials the proxy disguises as a regular HTTP server, which rejects proxy requests. If your browser doesn't starts with proxy credentials you can visit `https://login.test` to initialize (`user` and `pass`), after which proxy requests will function as normal. (`http://login.test` doesn't work!)
+Without credentials the proxy disguises as a regular HTTP server, which rejects proxy requests. If your browser doesn't starts with proxy credentials you can visit `https://login.test` to initialize (username and password are empty), after which proxy requests will function as normal. (`http://login.test` doesn't work!)
 
 `login.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`, and bookmarked.
 
