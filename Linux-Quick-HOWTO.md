@@ -55,7 +55,7 @@ function FindProxyForURL(url, host) {
   if (shExpMatch(host, "localhost")) return "DIRECT";
   if (shExpMatch(host, "192.168.*")) return "DIRECT";
   if (shExpMatch(host, "127.0.*")) return "DIRECT";
-  return "HTTPS example";
+  return "HTTPS example.org";
 }
 
 ```
@@ -108,7 +108,7 @@ DisableViaHeader Yes
 
 ## Set up Chrome proxying
 
-With command line argument `--proxy-server=https://example` or set PAC URL to https://example/proxy-key.pac or dedicated proxy switchers.
+With command line argument `--proxy-server=https://example.org` or set PAC URL to https://example.org/proxy-key.pac or dedicated proxy switchers.
 
 Also, check https://github.com/klzgrad/naiveproxy/wiki/Parameter-Tuning.
 
