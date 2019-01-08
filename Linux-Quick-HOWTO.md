@@ -18,11 +18,10 @@ Append the following to `/etc/haproxy/haproxy.cfg`:
 
 ```
 frontend haproxy_tls
-        # From https://github.com/cloudflare/sslconfig
         bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1 curves X25519:P-256:P-384:P-224:P-521 ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
         option http-use-proxy-header
+        acl login base_dom login-key.test
         acl auth_ok hdr(proxy-authorization) -m str "Basic Og=="
-        acl login base_beg login.test
         http-request auth if login !auth_ok
         http-request redirect location https://google.com if login auth_ok
         use_backend proxy if auth_ok
@@ -35,15 +34,48 @@ backend masquerade
         server nginx 127.0.0.1:80
 ```
 
-Without credentials the proxy disguises as a regular HTTP server, which rejects proxy requests. If your browser doesn't starts with proxy credentials you can visit `https://login.test` to initialize (username and password are empty), after which proxy requests will function as normal. (`http://login.test` doesn't work!)
+This config uses https://github.com/cloudflare/sslconfig for a standard cipher list.
 
-`login.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`, and bookmarked.
+Without credentials the proxy disguises as a regular HTTP server, which rejects proxy requests. If your browser doesn't starts with proxy credentials you can visit `https://login-key.test` to initialize (username and password are empty), after which proxy requests will function as normal. (`http://login-key.test` doesn't work!)
+
+`login-key.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`, and bookmarked. 
 
 Nginx on port 80 is not required, but it's ok to have it.
 
+### Android Wifi proxy support
+
+HTTPS proxying on Android needs a URL for a PAC file. Add the following to the top of `frontend haproxy_tls` section:
+
+```
+frontend haproxy_tls
+        acl pac path /proxy-key.pac
+        errorfile 200 /etc/haproxy/errors/proxy.pac.http
+        http-request deny deny_status 200 if pac
+```
+
+`proxy-key.pac` should be changed to something hard to guess.
+
+The content of `/etc/haproxy/errors/proxy.pac.http` should look like (double new lines at the end):
+```
+HTTP/1.0 200 OK
+Cache-Control: no-cache
+Connection: close
+Content-Type: text/plain
+
+function FindProxyForURL(url, host) {
+if (shExpMatch(host, "localhost")) return "DIRECT";
+if (shExpMatch(host, "192.168.*")) return "DIRECT";
+if (shExpMatch(host, "127.0.*")) return "DIRECT";
+
+return "HTTPS example";
+}
+
+
+```
+
 ## Set up a forward proxy
 
-`apt-get install tinyproxy`. (You can use Squid too, but we don't need caching here.)
+`apt-get install tinyproxy`.
 
 Edit `/etc/tinyproxy/tinyproxy.conf`:
 ```
@@ -63,7 +95,7 @@ DisableViaHeader Yes
 
 ## Set up Chrome proxying
 
-With command line argument `--proxy-server=https://example` or PAC rule `HTTPS example` or dedicated proxy switchers.
+With command line argument `--proxy-server=https://example` or set PAC URL to https://example/proxy-key.pac or dedicated proxy switchers.
 
 Also, check https://github.com/klzgrad/naiveproxy/wiki/Parameter-Tuning.
 
