@@ -30,7 +30,7 @@ This config authenticates by a secret URL. Visit `https://login-key.test` to log
 
 `login-key.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`, and bookmarked.
 
-Nginx on port 80 is not required, but it's ok to have it.
+Nginx on port 80 is needed for Let's Encrypt below.
 
 ### Android Wifi proxy support
 
