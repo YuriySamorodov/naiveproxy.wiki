@@ -27,11 +27,11 @@ backend masquerade
 
 This config uses https://github.com/cloudflare/sslconfig for a standard cipher list.
 
-Without credentials the proxy disguises as a regular HTTP server, which rejects proxy requests.
+Without credentials the proxy disguises as a regular HTTP server, rejecting proxy requests.
 
-This config authenticates by a secret URL. Visit `https://login-key.test` to login with `name` and `pass`, after which proxy requests will function as normal. (`http://login-key.test` doesn't work!)
+If your browser can't preset credentials, visit `https://login-key.test` to login with `name` and `pass`. (`http://login-key.test` doesn't work!)
 
-`login-key.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`, and bookmarked.
+`name`, `pass`, and `login-key.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`.
 
 Nginx on port 80 is needed for Let's Encrypt below.
 
