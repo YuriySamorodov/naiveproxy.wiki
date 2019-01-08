@@ -5,11 +5,14 @@
 Append the following to `/etc/haproxy/haproxy.cfg`:
 
 ```
+userlist users
+        user name insecure-password pass
+
 frontend haproxy_tls
         bind :443 ssl crt /etc/haproxy/certs/ alpn h2,http/1.1 curves X25519:P-256:P-384:P-224:P-521 ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-CHACHA20-POLY1305:ECDHE+AES128:RSA+AES128:ECDHE+AES256:RSA+AES256:ECDHE+3DES:RSA+3DES
         option http-use-proxy-header
         acl login base_dom login-key.test
-        acl auth_ok hdr(proxy-authorization) "Basic Og=="
+        acl auth_ok http_auth(users)
         http-request auth if login !auth_ok
         http-request redirect location https://google.com if login auth_ok
         use_backend proxy if auth_ok
@@ -26,7 +29,7 @@ This config uses https://github.com/cloudflare/sslconfig for a standard cipher l
 
 Without credentials the proxy disguises as a regular HTTP server, which rejects proxy requests.
 
-This config authenticates by a secret URL. Visit `https://login-key.test` to login with empty username and password, after which proxy requests will function as normal. (`http://login-key.test` doesn't work!)
+This config authenticates by a secret URL. Visit `https://login-key.test` to login with `name` and `pass`, after which proxy requests will function as normal. (`http://login-key.test` doesn't work!)
 
 `login-key.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`, and bookmarked.
 
