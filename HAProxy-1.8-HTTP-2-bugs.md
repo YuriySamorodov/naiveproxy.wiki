@@ -1,3 +1,5 @@
+Update: All bugs are fixed.
+
 HAProxy 1.8 has several HTTP/2 bugs.
 
 * [tune.h2.initial-window-size not applied to connection windows](https://www.mail-archive.com/haproxy@formilux.org/msg28768.html) (Fixed by "mux-h2: advertise a larger connection window size")
