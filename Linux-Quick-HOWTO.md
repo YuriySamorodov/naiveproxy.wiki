@@ -115,4 +115,6 @@ With command line argument `--proxy-server=https://example.org` or set PAC URL t
 
 Also, check https://github.com/klzgrad/naiveproxy/wiki/Parameter-Tuning.
 
+Also, consider deploying a caching DNS server so save DNS resolution time.
+
 This quick setup is client-less and probing-proof, but it is prone to basic traffic analysis.
