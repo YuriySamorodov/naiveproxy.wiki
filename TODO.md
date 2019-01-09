@@ -7,7 +7,7 @@
 ### Usability
 * ~~Upstream HAProxy bug fixes~~ (Done)
 * Network change notifier (properly report errors and disconnect when the underlying network doesn't work. How does it perform when Naive client restarts or Naive server restarts?)
-* Documentation
+* ~~Documentation~~ (Done)
 * ~~Minimize checkout/build time~~ (Done)
 
 ### Security
@@ -24,5 +24,5 @@
 * QUIC mode ([proxy client code](https://chromium-review.googlesource.com/c/chromium/src/+/858603), [reverse proxy server code](https://chromium-review.googlesource.com/c/chromium/src/+/677880))
 * Cross-platform builds
 * Naive client: route with gfwlist
-* Naive client: status server (like chrome://net-internals/#sockets, for debugging)
-* HPACK compression for TLS headers
+* ~~Naive client: status server (like chrome://net-internals/#sockets, for debugging)~~
+* ~~HPACK compression for TLS headers~~
