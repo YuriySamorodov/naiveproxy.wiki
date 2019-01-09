@@ -5,7 +5,7 @@
 
 (If you are behind the GFW, `export ALL_PROXY=socks5h://127.0.0.1:1080` first so curl can download the source and Google's Clang build.)
 ```
-git clone -b 70.0.3538.110 --single-branch https://github.com/klzgrad/naiveproxy.git
+git clone -b 71.0.3578.98 --single-branch https://github.com/klzgrad/naiveproxy.git
 cd naiveproxy
 ./get-clang.sh
 ./build.sh
