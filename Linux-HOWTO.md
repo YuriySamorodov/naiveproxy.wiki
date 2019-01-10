@@ -3,7 +3,7 @@ This page discusses more in-depth usage after you finish reading https://github.
 ## Build Naive client/server
 
 * Prerequisites (Ubuntu):
-  * python2, g++, ninja-build (>= 1.7), pkg-config, libnss3-dev, libxml2(?)
+  * python2, ninja-build (>= 1.7), pkg-config, libnss3-dev, libxml2, ccache (optional)
 
 ```
 git clone -b 71.0.3578.98 --single-branch https://github.com/klzgrad/naiveproxy.git
