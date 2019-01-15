@@ -1,3 +1,51 @@
+## Configure Let's Encrypt
+
+As root, install acme.sh:
+```
+git clone https://github.com/Neilpang/acme.sh.git
+cd ./acme.sh
+./acme.sh --install
+. ~/.bashrc
+```
+
+Issue ECC and RSA certificates for example.org (assuming an HTTP server running at `/var/www/html`):
+```
+site=example.org
+acme.sh -k ec-256 -d $site -d www.$site --issue -w /var/www/html
+acme.sh -k 2048 -d $site -d www.$site --issue -w /var/www/html
+```
+
+Install in bundled format as required by HAProxy for supporting dual certificates:
+```
+mkdir -p /etc/haproxy/certs
+acme.sh --install-cert --ecc -d $site --key-file /tmp/$site.key --fullchain-file /tmp/$site.crt --reloadcmd "cat /tmp/$site.* >/etc/haproxy/certs/$site.pem.ecdsa; rm /tmp/$site.*; service haproxy restart"
+acme.sh --install-cert -d $site --key-file /tmp/$site.key --fullchain-file /tmp/$site.crt --reloadcmd "cat /tmp/$site.* >/etc/haproxy/certs/$site.pem.rsa; rm /tmp/$site.*; service haproxy restart"
+```
+
+Here acme.sh also automatically installs a crontab for certificate renewal.
+
+## Set up a forward proxy
+
+`apt-get install tinyproxy`.
+
+Edit `/etc/tinyproxy/tinyproxy.conf`:
+```
+User tinyproxy
+Group tinyproxy
+PidFile "/run/tinyproxy/tinyproxy.pid"
+MaxClients 100
+MinSpareServers 5
+MaxSpareServers 20
+StartServers 10
+Port 8888
+
+Listen 127.0.0.1
+LogFile "/dev/null"
+DisableViaHeader Yes
+```
+
+You can also use NaiveProxy as the forward proxy: `nohup ./naive --listen=http://127.0.0.1:8080 &`. Although as a proxy server it only works together with Naive client, not directly with the browser (only HTTPS works).
+
 ## Set up HAProxy
 
 `apt-get install haproxy` on server. (Make sure it is 1.8.15+ or 1.9+.)
@@ -19,6 +67,7 @@ frontend haproxy_tls
         default_backend masquerade
 
 backend proxy
+        reqidel ^proxy-authorization:
         server proxy 127.0.0.1:8888
 
 backend masquerade
@@ -33,11 +82,9 @@ If your browser can't preset credentials, visit `https://login-key.test` to logi
 
 `name`, `pass`, and `login-key.test` should be changed to something hard to guess, e.g. `login-<random-digits>.test`.
 
-Nginx on port 80 is needed for Let's Encrypt below.
+### Android Wifi proxy support (optional)
 
-### Android Wifi proxy support
-
-HTTPS proxying on Android needs a URL for a PAC file. Add the following to the top of `frontend haproxy_tls` section:
+HTTPS proxying on Android needs a URL for a PAC file. Add the following to the top of `frontend haproxy_tls` section after the `bind` clause:
 
 ```
         acl pac path /proxy-key.pac
@@ -63,58 +110,48 @@ function FindProxyForURL(url, host) {
 
 ```
 
-## Configure Let's Encrypt
+### Traffic obfuscation (optional)
 
-As root, install acme.sh:
+Without length padding it is trivial to detect HTTP/2 CONNECT tunnels by traffic analysis. To establish an obfuscated tunnel, both Naive client and Naive server are needed with `--padding` option turned on.
+
+Rewire HAProxy to route padded traffic to Naive server:
 ```
-git clone https://github.com/Neilpang/acme.sh.git
-cd ./acme.sh
-./acme.sh --install
-. ~/.bashrc
-```
+userlist users
+        user name insecure-password pass
 
-Issue ECC and RSA certificates for example.org (assuming an HTTP server running at `/var/www/html`):
-```
-site=example.org
-acme.sh -k ec-256 -d $site -d www.$site --issue -w /var/www/html
-acme.sh -k 2048 -d $site -d www.$site --issue -w /var/www/html
-```
+userlist pad_users
+        user name_pad insecure-password pass
 
-Install in bundled format as required by HAProxy for supporting dual certificates:
-```
-mkdir -p /etc/haproxy/certs
-acme.sh --install-cert --ecc -d $site --key-file /tmp/$site.key --fullchain-file /tmp/$site.crt --reloadcmd "cat /tmp/$site.* >/etc/haproxy/certs/$site.pem.ecdsa; rm /tmp/$site.*; service haproxy restart"
-acme.sh --install-cert -d $site --key-file /tmp/$site.key --fullchain-file /tmp/$site.crt --reloadcmd "cat /tmp/$site.* >/etc/haproxy/certs/$site.pem.rsa; rm /tmp/$site.*; service haproxy restart"
-```
+frontend haproxy_tls
+        # ...
+        acl auth_ok http_auth(users)
+        acl auth_ok_pad http_auth(pad_users)
+        use_backend tinyproxy if auth_ok
+        use_backend naive_pad if auth_ok_pad
+        default_backend masquerade
 
-Here acme.sh also installs a crontab for certificate renewal.
+backend tinyproxy
+        reqidel ^proxy-authorization:
+        server tinyproxy 127.0.0.1:8888
 
-## Set up a forward proxy
-
-`apt-get install tinyproxy`.
-
-Edit `/etc/tinyproxy/tinyproxy.conf`:
-```
-User tinyproxy
-Group tinyproxy
-PidFile "/run/tinyproxy/tinyproxy.pid"
-MaxClients 100
-MinSpareServers 5
-MaxSpareServers 20
-StartServers 10
-Port 8888
-
-Listen 127.0.0.1
-LogFile "/dev/null"
-DisableViaHeader Yes
+backend naive_pad
+        server naive_pad 127.0.0.1:8080
 ```
 
-## Set up Chrome proxying
+## Performance
 
-With command line argument `--proxy-server=https://example.org` or set PAC URL to https://example.org/proxy-key.pac or dedicated proxy switchers.
+Check https://github.com/klzgrad/naiveproxy/wiki/Parameter-Tuning.
 
-Also, check https://github.com/klzgrad/naiveproxy/wiki/Parameter-Tuning.
+Also, consider deploying a caching DNS server to speed up DNS resolution.
 
-Also, consider deploying a caching DNS server so save DNS resolution time.
+## Rationale
 
-This quick setup is client-less and probing-proof, but it is prone to basic traffic analysis.
+The overall rationale is to select the most commonly used pieces of software/configurations so there are less distinguishable features to detect.
+
+HAProxy is one of the commonly used traffic front-ends here for removing traffic signatures. Nginx is more popular but it hardly supports HTTP CONNECT tunnels and even less so for HTTP/2 proxying. Apache Traffic Server seems to have a lot of bugs; I didn't manage to make it work. Nghttpx doesn't do application-layer routing.
+
+https://github.com/cloudflare/sslconfig is used as the TLS cipher list here because it seems quite the standard. TLS cipher selection can be very non-trivial and can leak a lot of entropy, see https://ssllabs.com/. There is also this https://mozilla.github.io/server-side-tls/ssl-config-generator/. The two main considerations here are to use elliptic curve cryptos for signatures which are faster than RSA, and to prioritize ChaPoly for encryption which can be energy efficient on mobile devices (if AES is not CPU-accelerated, otherwise it's not that much). The cipher list used here is modified from Cloudflare's list because `[algo1|algo2]` ("bracketed equal-preference") is specific to BoringSSL and not supported in OpenSSL built with HAProxy.
+
+Let's Encrypt is used for TLS certificates. Let's Encrypt may seem to have issued a lot of certificates but many of those are issued for malware and phising sites too, which means using Let's Encrypt doesn't really exempt your domain names from scrutiny. In fact, for the purpose of reducing traffic features it's probably no better than creating TLS certificates with your own self-signed root CA (different from self-signed certificates). Here we use Let's Encrypt because it's easier to setup, without having to manipulate the user's root CA store. We use acme.sh to issue both RSA and ECC certificates because the dual certificate setup is common (the business reason is usually to improve browser compatibility). certbot doesn't support ECC certificates yet. acme.sh's reloadcmd may look unwieldy because HAProxy has some specific requirements for dual certificate files and acme.sh's HAProxy hook doesn't do that yet.
+
+Tinyproxy is used instead of Squid only because I didn't figure out how to set up transparent proxying with Squid.
