@@ -138,6 +138,8 @@ backend naive_pad
         server naive_pad 127.0.0.1:8080
 ```
 
+Naive client should use the user name `name_pad` to differentiate padded traffic from unpadded traffic: `--proxy=https://name_pad:pass@example.org --padding`.
+
 ## Performance
 
 Check https://github.com/klzgrad/naiveproxy/wiki/Parameter-Tuning.
