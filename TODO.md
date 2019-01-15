@@ -2,7 +2,7 @@
 * ~~0-RTT CONNECT tunnel~~ (Done)
 * Throughput vs CPU benchmarks
 * ~~AutoFDO build (?)~~ (too tricky to deploy)
-* CPU/memory Profiling (?)
+* ~~CPU/memory Profiling~~ (There is a stock afdo.prof for Linux but it's probably generally not worth it.)
 
 ### Usability
 * ~~Upstream HAProxy bug fixes~~ (Done)
@@ -22,7 +22,7 @@
 ### Additional Features
 * ~~Naive server (to replace Squid)~~ (Done)
 * QUIC mode ([proxy client code](https://chromium-review.googlesource.com/c/chromium/src/+/858603), [reverse proxy server code](https://chromium-review.googlesource.com/c/chromium/src/+/677880))
-* Cross-platform builds
-* Naive client: route with gfwlist
+* ~~Cross-platform builds~~ (Done)
+* ~~Naive client: route with gfwlist~~ (This always necessitates a UI, so it's better located in the browser.)
 * ~~Naive client: status server (like chrome://net-internals/#sockets, for debugging)~~
 * ~~HPACK compression for TLS headers~~
