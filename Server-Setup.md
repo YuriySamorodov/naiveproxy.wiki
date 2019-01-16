@@ -49,7 +49,7 @@ sudo setcap 'cap_net_bind_service=+ep' caddy
 
 6. Add `Caddyfile` with the following
 ```
-domain.name, www.domain.name
+domain.example, www.domain.example
 root /var/www/html
 index index.html
 forwardproxy {
@@ -69,11 +69,11 @@ forwardproxy {
 
 8. Verify
 ```
-./naive --proxy=https://user:pass@example.org &
+./naive --proxy=https://user:pass@domain.example &
 curl -v --proxy socks5h://127.0.0.1 google.com
 ```
 or
 ```
-./naive --proxy=quic://user:pass@example.org &
+./naive --proxy=quic://user:pass@domain.example &
 curl -v --proxy socks5h://127.0.0.1 google.com
 ```
