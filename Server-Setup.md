@@ -1,4 +1,6 @@
-The following describes how to build Caddy with forwardproxy and working QUIC support.
+The following describes how to use Caddy with forwardproxy and working QUIC support.
+
+If you like old-school setup, see [HAProxy Setup](https://github.com/klzgrad/naiveproxy/wiki/HAProxy-Setup).
 
 1. Get dependencies.
 ```
