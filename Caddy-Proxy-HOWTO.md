@@ -19,7 +19,7 @@ forwardproxy {
   probe_resistance secret.localhost
 }
 ```
-Replace `domain.example` with your domain name. Replace `user pass` and `secret.localhost` with hard to guess values.
+Replace `domain.example` with your domain name. Replace `user pass` and `secret` with hard to guess values.
 
 ## Run Caddy
 
