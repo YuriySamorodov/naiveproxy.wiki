@@ -9,7 +9,7 @@ sudo setcap cap_net_bind_service=+ep caddy
 ```
 See https://caddyserver.com/download for detail.
 
-## Create Caddyfile
+## Create `Caddyfile`
 ```
 domain.example
 forwardproxy {
