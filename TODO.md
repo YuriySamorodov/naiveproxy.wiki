@@ -21,8 +21,8 @@
 
 ### Additional Features
 * ~~Naive server (to replace Squid)~~ (Done)
-* QUIC mode ([proxy client code](https://chromium-review.googlesource.com/c/chromium/src/+/858603), [reverse proxy server code](https://chromium-review.googlesource.com/c/chromium/src/+/677880))
+* ~~QUIC mode ([proxy client code](https://chromium-review.googlesource.com/c/chromium/src/+/858603), [reverse proxy server code](https://chromium-review.googlesource.com/c/chromium/src/+/677880))~~ (Done, no implementing a server in Chromium)
 * ~~Cross-platform builds~~ (Done)
-* ~~Naive client: route with gfwlist~~ (This always necessitates a UI, so it's better located in the browser.)
+* ~~Naive client: route with gfwlist~~ (This always necessitates a UI, which is better located in the browser.)
 * ~~Naive client: status server (like chrome://net-internals/#sockets, for debugging)~~
-* ~~HPACK compression for TLS headers~~
+* ~~HPACK compression for TLS headers~~ (infeasible)
