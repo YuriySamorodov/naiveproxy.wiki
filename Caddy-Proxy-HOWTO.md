@@ -3,7 +3,7 @@
 ## Download Caddy
 
 ```
-curl -OJ https://caddyserver.com/download/linux/amd64?plugins=http.forwardproxy&license=personal&telemetry=off
+curl -OJ 'https://caddyserver.com/download/linux/amd64?plugins=http.forwardproxy&license=personal&telemetry=off'
 tar xf ./caddy_*.tar.gz
 sudo setcap cap_net_bind_service=+ep caddy
 ```
