@@ -30,6 +30,6 @@ Provide a valid email when asked for registering Let's Encrypt certificates.
 
 ## Set up the proxy
 
-Set `HTTPS domain.example:443` as the proxy in your browser.
+Set `HTTPS domain.example:443` as the proxy in your browser. If the password can't be preset for the proxy, visit `secret.localhost` which will prompt for the password.
 
 Done!!!
