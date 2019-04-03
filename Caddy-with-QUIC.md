@@ -34,7 +34,7 @@ index b27e37e2..0869b4dc 100644
 4. Build
 ```
 go run build.go
-sudo setcap 'cap_net_bind_service=+ep' caddy
+sudo setcap cap_net_bind_service=+ep caddy
 ```
 
 Now you can run Caddy as `./caddy -quic` for QUIC support.
