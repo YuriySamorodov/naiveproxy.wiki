@@ -1,10 +1,8 @@
-The following describes how to use Caddy with forwardproxy and working QUIC support.
-
-If you like old-school setup, see [HAProxy Setup](https://github.com/klzgrad/naiveproxy/wiki/HAProxy-Setup).
+The following describes how to build Caddy with forwardproxy and working QUIC support.
 
 1. Get dependencies.
 ```
-apt-get install golang
+apt install golang
 go get github.com/mholt/caddy/caddy github.com/caddyserver/builds github.com/caddyserver/forwardproxy
 ```
 
@@ -39,32 +37,4 @@ go run build.go
 sudo setcap 'cap_net_bind_service=+ep' caddy
 ```
 
-5. Add `Caddyfile` with the following
-```
-domain.example, www.domain.example
-root /var/www/html
-forwardproxy {
-  basicauth user pass
-  hide_ip
-  hide_via
-  probe_resistance secret.localhost
-  upstream http://127.0.0.1:8080
-}
-```
-
-6. Run (input a valid email when prompted for Let's Encrypt)
-```
-./caddy -quic &
-./naive --listen=http://127.0.0.1:8080 &
-```
-
-7. Verify
-```
-./naive --proxy=https://user:pass@domain.example &
-curl -v --proxy socks5h://127.0.0.1 google.com
-```
-or
-```
-./naive --proxy=quic://user:pass@domain.example &
-curl -v --proxy socks5h://127.0.0.1 google.com
-```
+Now you can run Caddy as `./caddy -quic` for QUIC support.
