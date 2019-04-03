@@ -11,8 +11,8 @@ See https://caddyserver.com/download for detail.
 
 ## `vim Caddyfile`
 ```
-yourdomain.com
-tls your@email.com
+domain.example
+tls myemail@example.com
 forwardproxy {
   basicauth username password
   hide_ip
@@ -20,7 +20,7 @@ forwardproxy {
   probe_resistance secret.localhost
 }
 ```
-Let's Encrypt needs `tls your@email.com`.
+Let's Encrypt needs `tls myemail@example.com`.
 
 
 ## Run Caddy
@@ -31,6 +31,6 @@ nohup ./caddy &
 
 ## Use the proxy
 
-Set `HTTPS yourdomain.com:443` as the proxy in your browser. If the password can't be saved in configuration, visiting `secret.localhost` will ask for the password.
+Set `HTTPS domain.example:443` as the proxy in your browser. If the password can't be saved in configuration, visiting `secret.localhost` will ask for the password.
 
 Done!!!
