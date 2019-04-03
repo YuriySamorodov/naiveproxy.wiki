@@ -3,7 +3,7 @@
 ## Download Caddy
 
 ```
-curl -OJ 'https://caddyserver.com/download/linux/amd64?plugins=http.forwardproxy&license=personal&telemetry=off'
+curl -OJ 'https://caddyserver.com/download/linux/amd64?plugins=http.forwardproxy&license=personal'
 tar xf ./caddy_*.tar.gz
 sudo setcap cap_net_bind_service=+ep caddy
 ```
@@ -11,25 +11,26 @@ See https://caddyserver.com/download for detail.
 
 ## `vim Caddyfile`
 ```
-domain.example
+yourdomain.com
+tls your@email.com
 forwardproxy {
-  basicauth user pass
+  basicauth username password
   hide_ip
   hide_via
   probe_resistance secret.localhost
 }
 ```
-Replace `domain.example` with your domain name. Replace `user pass` and `secret` with hard to guess values.
+Let's Encrypt needs `tls your@email.com`.
+
 
 ## Run Caddy
 
 ```
-./caddy
+nohup ./caddy &
 ```
-Provide a valid email when asked for registering Let's Encrypt certificates. 
 
-## Set up the proxy
+## Use the proxy
 
-Set `HTTPS domain.example:443` as the proxy in your browser. If the password can't be preset for the proxy, visit `secret.localhost` which will prompt for the password.
+Set `HTTPS yourdomain.com:443` as the proxy in your browser. If the password can't be saved in configuration, visiting `secret.localhost` will ask for the password.
 
 Done!!!
