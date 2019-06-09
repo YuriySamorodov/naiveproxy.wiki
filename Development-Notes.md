@@ -9,8 +9,7 @@ https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/c
 * How to import minimized upstream Chromium code
 
 ```
-git checkout import-tools
-./make-min-source.sh <version>
+./tools/import-upstream.sh
 ```
 (Creates a branch at `chromium-<version>`)
 
