@@ -1,19 +1,32 @@
 The following describes how to build Caddy with forwardproxy and working QUIC support.
 
-1. Get dependencies.
+1. Get Go 1.12 or newer.
+
+See https://github.com/golang/go/wiki/Ubuntu for instructions.
+
+2. Create `caddy.go`:
 ```
-apt install golang
-go get github.com/mholt/caddy/caddy github.com/caddyserver/builds github.com/caddyserver/forwardproxy
+package main
+
+import (
+	"github.com/mholt/caddy/caddy/caddymain"
+	_ "github.com/caddyserver/forwardproxy"
+)
+
+func main() {
+	caddymain.EnableTelemetry = false
+	caddymain.Run()
+}
 ```
 
-2. Disable telemetry, import forwardproxy.
+3. Install dependencies
 ```
-cd ~/go/src/github.com/mholt/caddy/caddy
-sed -i 's/EnableTelemetry = true/EnableTelemetry = false/' caddymain/run.go
-sed -i 's,^import,import _ "github.com/caddyserver/forwardproxy"\nimport,' main.go
+export GO111MODULE=on
+go mod init caddy
+go get github.com/mholt/caddy/caddy github.com/caddyserver/forwardproxy
 ```
 
-3. Patch `~/go/src/github.com/mholt/caddy/vendor/github.com/lucas-clemente/quic-go/h2quic/request.go` so CONNECT method can work.
+4. Patch `~/go/pkg/mod/github.com/lucas-clemente/quic-go@v0.10.2/h2quic/request.go` so CONNECT method can work.
 ```diff
 diff --git a/h2quic/request.go b/h2quic/request.go
 index b27e37e2..0869b4dc 100644
@@ -31,9 +44,9 @@ index b27e37e2..0869b4dc 100644
 
 ```
 
-4. Build
+5. Build
 ```
-go run build.go
+go build
 sudo setcap cap_net_bind_service=+ep caddy
 ```
 
