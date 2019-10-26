@@ -18,5 +18,5 @@ https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/c
 (In Chromium source tree root directory)
 ```
 clang-format --style=file -i net/tools/naive/*
-./third_party/depot_tools/cpplint.py net/tools/naive/*
+./third_party/depot_tools/cpplint.py --root=src net/tools/naive/*
 ```
