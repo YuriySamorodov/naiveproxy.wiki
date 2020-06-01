@@ -1,6 +1,6 @@
 # How to create a simple HTTP/2 proxy real quick
 
-## Download Caddy
+## Download Caddy v1
 
 ```
 curl -OJ 'https://caddyserver.com/download/linux/amd64?plugins=http.forwardproxy&license=personal'
