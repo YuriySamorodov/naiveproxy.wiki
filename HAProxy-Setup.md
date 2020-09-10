@@ -67,7 +67,7 @@ frontend haproxy_tls
         default_backend masquerade
 
 backend proxy
-        reqidel ^proxy-authorization:
+        http-request del-header proxy-authorization
         server proxy 127.0.0.1:8888
 
 backend masquerade
