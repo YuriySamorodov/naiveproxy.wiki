@@ -1,8 +1,8 @@
 ### Performance
 * ~~0-RTT CONNECT tunnel~~ (Done)
-* Throughput vs CPU benchmarks
-* ~~AutoFDO build (?)~~ (too tricky to deploy)
-* ~~CPU/memory Profiling~~ (There is a stock afdo.prof for Linux but it's probably generally not worth it.)
+* ~~Throughput vs CPU benchmarks~~ (Done: https://github.com/klzgrad/naiveproxy/issues/122#issuecomment-687730792)
+* ~~AutoFDO build~~ (Done)
+* ~~CPU/memory Profiling~~ (There is a stock afdo.prof)
 
 ### Usability
 * ~~Upstream HAProxy bug fixes~~ (Done)
