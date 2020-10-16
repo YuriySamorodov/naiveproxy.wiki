@@ -48,11 +48,17 @@ Chromium limits the number of connections per proxy to 32. New connections that 
 
 Note: This is a browser setting, not applicable to any proxies.
 
-For Chromium on Linux:
+* For Chromium on Linux:
 ```
 sudo mkdir -p /etc/chromium/policies/managed
 echo '{ "MaxConnectionsPerProxy": 99 }' | sudo tee /etc/chromium/policies/managed/proxy.json
 ```
+* For Chrome on macOS:
+```
+defaults write com.google.Chrome MaxConnectionsPerProxy -int 99
+```
+and restart Chrome to update the policy.
+
 You should be able to see it in chrome://policy once set up.
 
 99 is the maximum value for MaxConnectionsPerProxy allowed by Chromium. It is still too low. You are recommended to use an ad-blocker to save on connections.
