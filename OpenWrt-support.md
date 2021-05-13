@@ -1,10 +1,10 @@
-|Instruction Set|Support Status|Targets|
+|Instruction Set|Support Status|Targets (tested in bold)|
 |---|---|---|
-|aarch64_cortex-a53|OK|brcm2708/bcm2710 mediatek/mt7622 mvebu/cortexa53 **sunxi/cortexa53**|
-|aarch64_cortex-a72|OK|**mvebu/cortexa72**|
-|aarch64_generic|OK|**armvirt/64** layerscape/armv8_64b octeontx/generic|
-|arc_arc700|No|arc770/generic|
-|arc_archs|No|archs38/generic|
+|aarch64_cortex-a53|Yes|brcm2708/bcm2710 mediatek/mt7622 mvebu/cortexa53 **sunxi/cortexa53**|
+|aarch64_cortex-a72|Yes|**mvebu/cortexa72**|
+|aarch64_generic|Yes|**armvirt/64** layerscape/armv8_64b octeontx/generic|
+|arc_arc700|No (Chrome does not support ARC)|arc770/generic|
+|arc_archs|No (Chrome does not support ARC)|archs38/generic|
 |arm_arm1176jzf-s_vfp|?|brcm2708/bcm2708|
 |arm_arm926ej-s|?|at91/sam9x mxs/generic|
 |arm_cortex-a5_vfpv4|?|at91/sama5|
@@ -19,15 +19,15 @@
 |arm_mpcore|?|oxnas/ox820|
 |arm_mpcore_vfp|?|cns3xxx/generic|
 |arm_xscale|?|kirkwood/generic|
-|mips_24kc|?|ar71xx/generic ar71xx/tiny ar71xx/nand ar71xx/mikrotik ath79/generic ath79/nand ath79/tiny lantiq/xrx200 lantiq/xway lantiq/xway_legacy lantiq/falcon malta/be|
-|mips_mips32|?|ath25/generic brcm63xx/generic brcm63xx/smp lantiq/ase|
+|mips_24kc|No (Chrome does not support big-endian)|ar71xx/generic ar71xx/tiny ar71xx/nand ar71xx/mikrotik ath79/generic ath79/nand ath79/tiny lantiq/xrx200 lantiq/xway lantiq/xway_legacy lantiq/falcon malta/be|
+|mips_mips32|No (Chrome does not support big-endian)|ath25/generic brcm63xx/generic brcm63xx/smp lantiq/ase|
 |mipsel_24kc|?|ramips/mt7620 ramips/mt7621 ramips/mt76x8 ramips/rt288x ramips/rt305x|
 |mipsel_24kc_24kf|?|pistachio/generic|
 |mipsel_74kc|?|brcm47xx/mips74k ramips/rt3883|
 |mipsel_mips32|?|brcm47xx/generic brcm47xx/legacy rb532/generic|
-|mips64_octeonplus|?|octeon/generic|
-|powerpc_464fp|?|apm821xx/nand apm821xx/sata|
-|powerpc_8540|?|mpc85xx/generic mpc85xx/p1020 mpc85xx/p2020|
-|i386_pentium|?|x86/legacy x86/geode|
-|i386_pentium4|?|x86/generic|
-|x86_64|?|x86/64|
+|mips64_octeonplus|No (Chrome does not support big-endian)|octeon/generic|
+|powerpc_464fp|No (Chrome only supports PPC64)|apm821xx/nand apm821xx/sata|
+|powerpc_8540|No (Chrome only supports PPC64)|mpc85xx/generic mpc85xx/p1020 mpc85xx/p2020|
+|i386_pentium|Supported as "x86", not i386|x86/legacy x86/geode|
+|i386_pentium4|Supported as "x86", not i386|x86/generic|
+|x86_64|Yes|x86/64|
