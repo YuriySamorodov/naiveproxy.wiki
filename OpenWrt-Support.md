@@ -1,3 +1,7 @@
+Tested on OpenWrt 19.07.
+
+See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.org/docs/techref/targets/start for details.
+
 |Instruction Set|Support Status|Targets (tested in bold)|
 |---|---|---|
 |aarch64_cortex-a53|Yes|brcm2708/bcm2710 mediatek/mt7622 mvebu/cortexa53 **sunxi/cortexa53**|
