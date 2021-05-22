@@ -26,7 +26,7 @@ Here acme.sh also automatically installs a crontab for certificate renewal.
 
 ## Set up a forward proxy
 
-`apt-get install tinyproxy`.
+`apt install tinyproxy`.
 
 Edit `/etc/tinyproxy/tinyproxy.conf`:
 ```
@@ -48,7 +48,7 @@ You can also use NaiveProxy as the forward proxy: `nohup ./naive --listen=http:/
 
 ## Set up HAProxy
 
-`apt-get install haproxy` on server. (Make sure it is 1.8.15+ or 1.9+.)
+`apt install haproxy` on server. (Make sure it is 1.8.15+ or 1.9+.)
 
 Append the following to `/etc/haproxy/haproxy.cfg`:
 
@@ -109,36 +109,6 @@ function FindProxyForURL(url, host) {
 }
 
 ```
-
-### Traffic obfuscation (optional)
-
-Without length padding it is trivial to detect HTTP/2 CONNECT tunnels by traffic analysis. To establish an obfuscated tunnel, both Naive client and Naive server are needed with `--padding` option turned on.
-
-Rewire HAProxy to route padded traffic to Naive server:
-```
-userlist users
-        user name insecure-password pass
-
-userlist pad_users
-        user name_pad insecure-password pass
-
-frontend haproxy_tls
-        # ...
-        acl auth_ok http_auth(users)
-        acl auth_ok_pad http_auth(pad_users)
-        use_backend tinyproxy if auth_ok
-        use_backend naive_pad if auth_ok_pad
-        default_backend masquerade
-
-backend tinyproxy
-        reqidel ^proxy-authorization:
-        server tinyproxy 127.0.0.1:8888
-
-backend naive_pad
-        server naive_pad 127.0.0.1:8080
-```
-
-Naive client should use the user name `name_pad` to differentiate padded traffic from unpadded traffic: `--proxy=https://name_pad:pass@example.org --padding`.
 
 ## Performance
 
