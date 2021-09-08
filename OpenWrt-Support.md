@@ -11,7 +11,6 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 |arc_archs|No (Chrome does not support ARC)|archs38/generic|
 |arm_arm1176jzf-s_vfp|No (QADD instruction does not compile)|brcm2708/bcm2708|
 |arm_arm926ej-s|No (QADD instruction does not compile)|at91/sam9x mxs/generic|
-|arm_cortex-a5_vfpv4|Yes|**at91/sama5**|
 |arm_cortex-a7_neon-vfpv4|Yes|brcm2708/bcm2709 ipq40xx/generic layerscape/armv7 mediatek/mt7623 **sunxi/cortexa7**|
 |arm_cortex-a8_neon|Yes|**samsung/s5pv210**|
 |arm_cortex-a8_vfpv3|Yes|omap/generic **sunxi/cortexa8**|
