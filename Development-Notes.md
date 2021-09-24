@@ -1,5 +1,5 @@
 * Chromium version tracker https://omahaproxy.appspot.com/
-* Arch's build script https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/chromium
+* Arch's build script https://github.com/archlinux/svntogit-packages/blob/packages/chromium/trunk/PKGBUILD
 
 * How to import minimized upstream Chromium code
 
