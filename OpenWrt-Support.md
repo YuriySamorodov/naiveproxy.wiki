@@ -28,12 +28,39 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | mips_24kc |No (Chrome does not support big-endian)| ~~lantiq/falcon~~ ath79/generic ath79/mikrotik ath79/nand ath79/tiny lantiq/xrx200 lantiq/xway lantiq/xway_legacy malta/be |
 | mips_4kec |No (Chrome does not support big-endian)| realtek/generic |
 | mips_mips32 |No (Chrome does not support big-endian)| ath25/generic bcm63xx/generic bcm63xx/smp lantiq/ase |
-| mipsel_24kc |?| ~~malta/le~~ ramips/mt7620 ramips/mt7621 ramips/mt76x8 ramips/rt288x **ramips/rt305x** |
+| mipsel_24kc |Yes| ~~malta/le~~ ramips/mt7620 ramips/mt7621 ramips/mt76x8 ramips/rt288x **ramips/rt305x** |
 | mipsel_24kc_24kf |Maybe, try mipsel_24kc| pistachio/generic |
-| mipsel_74kc |?| bcm47xx/mips74k **ramips/rt3883** |
-| mipsel_mips32 |?| bcm47xx/generic bcm47xx/legacy |
+| mipsel_74kc |Yes| bcm47xx/mips74k **ramips/rt3883** |
+| mipsel_mips32 |Yes| bcm47xx/generic bcm47xx/legacy |
 | powerpc_464fp |No (Chrome only supports PPC64)| apm821xx/nand apm821xx/sata |
 | powerpc_8540 |No (Chrome only supports PPC64)| mpc85xx/p1010 mpc85xx/p1020 mpc85xx/p2020 |
 | i386_pentium-mmx |Supported as "x86", not i386| x86/geode x86/legacy |
 | i386_pentium4 |Supported as "x86", not i386| **x86/generic** |
 | x86_64 |Yes| **x86/64** |
+
+## Asuswrt Merlin
+
+Static builds for Asuswrt Merlin devices.
+
+* https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices
+* https://en.wikipedia.org/wiki/List_of_Asus_routers
+* https://wikidevi.wi-cat.ru/Broadcom/SoC
+
+| Model | Platform | Architecture | Mapped to OpenWrt Target/Arch
+--|--|--|--
+RT-AC66U_B1 (use the RT-AC68U firmware) | BCM4708C0 | ARM Cortex A9 | bcm53xx/arm_cortex-a9
+RT-AC68U, RT-AC68P, RT-AC68UF | BCM4708 | ARM Cortex A9 | bcm53xx/arm_cortex-a9
+RT-AC2900 (use the RT-AC86U firmware) | BCM4906 | ARM v8 Cortex A53 | aarch64_cortex-a53
+RT-AC1900 & RT-AC1900P (use the RT-AC68U firmware) | BCM4708 | ARM Cortex A9 | bcm53xx/arm_cortex-a9
+RT-AC86U | BCM4906 | ARM v8 Cortex A53 | aarch64_cortex-a53
+RT-AC88U | BCM4709C0 | ARM Cortex A9 | bcm53xx/arm_cortex-a9
+RT-AC3100 | BCM47094 | ARM Cortex A9 | bcm53xx/arm_cortex-a9
+RT-AC5300 | BCM4709C0 | ARM Cortex-A9 | bcm53xx/arm_cortex-a9
+RT-AX88U | BCM49408 | ARM v8 Cortex-A53 | aarch64_cortex-a53
+RT-AX56U | BCM6755 | ARM Cortex-A7 | ipq40xx/arm_cortex-a7_neon-vfpv4
+RT-AX58U | BCM6750 | ARM Cortex-A7 | ipq40xx/arm_cortex-a7_neon-vfpv4
+RT-AX3000 (use the RT-AX58U firmware) | BCM6750 | ARM Cortex-A7 | ipq40xx/arm_cortex-a7_neon-vfpv4
+RT-AX86U | BCM4908 | ARM v8 Cortex-A53 | aarch64_cortex-a53
+GT-AC2900 (GT models do not have ROG-specific features) | BCM4906 | ARM v8 Cortex A53 | aarch64_cortex-a53
+GT-AX11000 (Since 386.2) (GT models do not have ROG-specific features) | BCM4908 | ARM v8 Cortex-A53 | aarch64_cortex-a53
+RT-AX68U (Since 386.2) | BCM4906 | ARM v8 Cortex A53 | aarch64_cortex-a53
