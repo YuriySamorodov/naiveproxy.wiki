@@ -1,4 +1,4 @@
-Tested on OpenWrt 19.07.
+Tested on OpenWrt 21.02.
 
 See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.org/docs/techref/targets/start for details.
 
@@ -19,7 +19,7 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | arm_cortex-a9 |Yes| **bcm53xx/generic** |
 | arm_cortex-a9_neon |Yes| **imx6/generic** zynq/generic |
 | arm_cortex-a9_vfpv3-d16 |Yes| mvebu/cortexa9 **tegra/generic** |
-| arm_fa526 |?| gemini/generic |
+| arm_fa526 |No (Clang does not support ARM FA526)| gemini/generic |
 | arm_mpcore |?| oxnas/ox820 |
 | arm_xscale |?| kirkwood/generic |
 | mips64_mips64r2 |No (Chrome does not support big-endian)| ~~malta/be64~~ |
