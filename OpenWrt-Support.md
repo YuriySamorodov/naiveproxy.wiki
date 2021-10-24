@@ -9,19 +9,19 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | aarch64_generic |Yes| layerscape/armv8_64b octeontx/generic **rockchip/armv8** |
 | arc_arc700 |No (Chrome does not support ARC)| arc770/generic |
 | arc_archs |No (Chrome does not support ARC)| archs38/generic |
-| arm_arm1176jzf-s_vfp |?| bcm27xx/bcm2708 |
-| arm_arm926ej-s |?| ~~at91/sam9x~~ ~~oxnas/ox810se~~ mxs/generic |
+| arm_arm1176jzf-s_vfp |Yes| bcm27xx/bcm2708 |
+| arm_arm926ej-s |Yes| ~~at91/sam9x~~ ~~oxnas/ox810se~~ mxs/generic |
 | arm_cortex-a15_neon-vfpv4 |Yes| **armvirt/32** ipq806x/generic |
 | arm_cortex-a5_vfpv4 |Yes| **at91/sama5** |
-| arm_cortex-a7 |?| **mediatek/mt7629** |
+| arm_cortex-a7 |Yes| **mediatek/mt7629** |
 | arm_cortex-a7_neon-vfpv4 |Yes| bcm27xx/bcm2709 ipq40xx/generic ipq40xx/mikrotik layerscape/armv7 mediatek/mt7623 **sunxi/cortexa7** |
 | arm_cortex-a8_vfpv3 |Yes| omap/generic **sunxi/cortexa8** |
 | arm_cortex-a9 |Yes| **bcm53xx/generic** |
 | arm_cortex-a9_neon |Yes| **imx6/generic** zynq/generic |
 | arm_cortex-a9_vfpv3-d16 |Yes| mvebu/cortexa9 **tegra/generic** |
 | arm_fa526 |No (Clang does not support ARM FA526)| gemini/generic |
-| arm_mpcore |?| oxnas/ox820 |
-| arm_xscale |?| kirkwood/generic |
+| arm_mpcore |Yes| oxnas/ox820 |
+| arm_xscale |Yes| kirkwood/generic |
 | mips64_mips64r2 |No (Chrome does not support big-endian)| ~~malta/be64~~ |
 | mips64_octeonplus |No (Chrome does not support big-endian)| octeon/generic |
 | mips64el_mips64r2 |No (OpenWrt SDK not available)| ~~malta/le64~~ |
