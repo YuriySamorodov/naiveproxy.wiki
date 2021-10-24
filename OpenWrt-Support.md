@@ -40,7 +40,7 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 
 ## Asuswrt Merlin
 
-Static builds for Asuswrt Merlin devices.
+Find the Asuswrt Merlin device model and use the static build of the mapped OpenWrt architecture.
 
 * https://github.com/RMerl/asuswrt-merlin.ng/wiki/Supported-Devices
 * https://en.wikipedia.org/wiki/List_of_Asus_routers
