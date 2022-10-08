@@ -12,3 +12,8 @@
 clang-format --style=file -i net/tools/naive/*
 ./third_party/depot_tools/cpplint.py --root=src net/tools/naive/*
 ```
+
+* Delete all assets in a release
+```
+[...document.querySelectorAll('.js-release-remove-file')].forEach(e => e.click())
+```
