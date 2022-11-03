@@ -65,3 +65,11 @@ RT-AX86U | BCM4908 | ARM v8 Cortex-A53 | aarch64_cortex-a53
 GT-AC2900 (GT models do not have ROG-specific features) | BCM4906 | ARM v8 Cortex A53 | aarch64_cortex-a53
 GT-AX11000 (Since 386.2) (GT models do not have ROG-specific features) | BCM4908 | ARM v8 Cortex-A53 | aarch64_cortex-a53
 RT-AX68U (Since 386.2) | BCM4906 | ARM v8 Cortex A53 | aarch64_cortex-a53
+
+## Ubnt EdgeRouter-X EdgeOS
+
+https://openwrt.org/toh/hwdata/ubiquiti/ubiquiti_edgerouter_x
+
+* Package architecture: mipsel_24kc
+
+Use the static build of the `mipsel_24kc` OpenWrt architecture.
