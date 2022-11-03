@@ -28,9 +28,9 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | mips_24kc |No (Chrome does not support big-endian)| ath79/generic ath79/mikrotik ath79/nand ath79/tiny lantiq/xrx200 lantiq/xway lantiq/xway_legacy malta/be realtek/rtl839x realtek/rtl930x realtek/rtl931x ~~lantiq/falcon~~ |
 | mips_4kec |No (Chrome does not support big-endian)| realtek/rtl838x |
 | mips_mips32 |No (Chrome does not support big-endian)| ath25/generic bcm63xx/generic bcm63xx/smp lantiq/ase ~~bmips/generic~~ ~~bmips/nand~~ |
-| mipsel_24kc |Yes| ramips/mt7620 ramips/mt7621 ramips/mt76x8 ramips/rt288x **ramips/rt305x** ~~malta/le~~ |
-| mipsel_24kc_24kf |Maybe, try mipsel_24kc| pistachio/generic |
-| mipsel_74kc |Yes| bcm47xx/mips74k **ramips/rt3883** |
+| mipsel_24kc |Yes (but as general mipsel without 24kc tuning)| ramips/mt7620 ramips/mt7621 ramips/mt76x8 ramips/rt288x **ramips/rt305x** ~~malta/le~~ |
+| mipsel_24kc_24kf |Use mipsel_24kc| pistachio/generic |
+| mipsel_74kc |Use mipsel_24kc| bcm47xx/mips74k **ramips/rt3883** |
 | mipsel_mips32 |Yes| **bcm47xx/generic** bcm47xx/legacy |
 | powerpc64_e5500 |Missing OpenWrt SDK| ~~qoriq/generic~~ |
 | powerpc_464fp |No (Chrome only supports PPC64)| apm821xx/nand apm821xx/sata |
