@@ -1,8 +1,11 @@
 * Chromium version tracker https://chromiumdash.appspot.com/schedule
 
-* Import minimized upstream Chromium code
+* Upgrade version and import minimized upstream Chromium code
 
 ```
+vi CHROMIUM_VERSION
+git add CHROMIUM_VERSION
+git commit -m Update
 ./tools/import-upstream.sh
 ```
 
