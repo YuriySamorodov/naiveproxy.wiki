@@ -35,7 +35,7 @@
 | powerpc64_e5500 |Missing OpenWrt SDK| ~~qoriq/generic~~ |
 | powerpc_464fp |No (Chrome only supports PPC64)| apm821xx/nand apm821xx/sata |
 | powerpc_8548 |No (Chrome only supports PPC64)| mpc85xx/p1010 mpc85xx/p1020 mpc85xx/p2020 |
-| riscv64_riscv64 |Yes| sifiveu/generic |
+| riscv64_riscv64 |Yes| **sifiveu/generic** |
 | x86_64 |Yes| **x86/64** |
 
 
