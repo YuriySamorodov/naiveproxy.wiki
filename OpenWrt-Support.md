@@ -1,4 +1,4 @@
-Tested on OpenWrt 23.05.0-rc2.
+Tested on OpenWrt 23.05.0.
 
 See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.org/docs/techref/targets/start for details.
 
