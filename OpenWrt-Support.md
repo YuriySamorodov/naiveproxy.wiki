@@ -19,7 +19,7 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | arm_cortex-a9 |Yes| **bcm53xx/generic** |
 | arm_cortex-a9_neon |Yes| imx/cortexa9 **zynq/generic** |
 | arm_cortex-a9_vfpv3-d16 |Yes| mvebu/cortexa9 **tegra/generic** |
-| arm_fa526 |No (Clang does not support ARM FA526)| gemini/generic |
+| arm_fa526 |No (BoringSSL requires ARMv4T instead of ARMv4)| gemini/generic |
 | arm_mpcore |Yes| **oxnas/ox820** |
 | arm_xscale |Yes| **kirkwood/generic** |
 | i386_pentium-mmx |Supported as "x86", not i386| x86/geode x86/legacy |
