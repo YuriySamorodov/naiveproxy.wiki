@@ -26,7 +26,7 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | i386_pentium4 |Supported as "x86", not i386| **x86/generic** |
 | mips64_mips64r2 |No (Chrome does not support big-endian)| ~~malta/be64~~ |
 | mips64_octeonplus |No (Chrome does not support big-endian)| octeon/generic |
-| mips64el_mips64r2 |No (Chrome does not support big-endian)| ~~malta/le64~~ |
+| mips64el_mips64r2 |Missing OpenWrt SDK| ~~malta/le64~~ |
 | mips_24kc |No (Chrome does not support big-endian)| ath79/generic ath79/mikrotik ath79/nand ath79/tiny lantiq/xway lantiq/xway_legacy malta/be realtek/rtl839x realtek/rtl930x realtek/rtl931x ~~lantiq/falcon~~ ~~lantiq/xrx200~~ |
 | mips_4kec |No (Chrome does not support big-endian)| realtek/rtl838x |
 | mips_mips32 |No (Chrome does not support big-endian)| bcm63xx/generic bcm63xx/smp bmips/bcm6318 bmips/bcm63268 bmips/bcm6328 bmips/bcm6358 bmips/bcm6362 bmips/bcm6368 lantiq/ase ~~ath25/generic~~ |
