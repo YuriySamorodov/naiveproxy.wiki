@@ -1,20 +1,21 @@
 ## Linux kernel
 
-### Use a kernel as new as possible
-
-HTTP/2 uses a single connection per host. Most of TCP tuning is no longer needed (e.g. `net.ipv4.tcp_wmem`).
-
 ### High BDP link settings
 
-https://dropbox.tech/infrastructure/optimizing-web-servers-for-high-throughput-and-low-latency
-https://blog.cloudflare.com/the-story-of-one-latency-spike/
-https://blog.cloudflare.com/optimizing-tcp-for-high-throughput-and-low-latency
-https://cloud.google.com/compute/docs/networking/tcp-optimization-for-network-performance-in-gcp-and-hybrid
+BDP (byte) = Link speed (bit/s) * RTT (s) / 8 (bit/byte). Under the default effect of `net.ipv4.tcp_adv_win_scale`, BDP * 2 should be a good setting for maximum receive buffer size. 
+
+Example: Add `net.ipv4.tcp_rmem = 4096 131072 16777216` to client-side sysctl.conf, `net.ipv4.tcp_wmem = 4096 131072 16777216` to server-side sysctl.conf.
+
+* https://blog.cloudflare.com/the-story-of-one-latency-spike/
+* https://blog.cloudflare.com/optimizing-tcp-for-high-throughput-and-low-latency
+* https://cloud.google.com/compute/docs/networking/tcp-optimization-for-network-performance-in-gcp-and-hybrid
 
 ### Use BBR congestion control
 ```
 sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
 ```
+
+HTTP/2 uses a single connection per host. TCP tuning is no longer needed to reduce bufferbloat.
 
 ### Turn off tcp_slow_start_after_idle
 ```
@@ -28,7 +29,7 @@ This setting can improve persistent single connection performance slightly.
 
 ### (Server only) Consider setting tcp_notsent_lowat
 ```
-sudo sysctl -w net.ipv4.tcp_notsent_lowat=16384
+sudo sysctl -w net.ipv4.tcp_notsent_lowat=131072
 ```
 
 This setting can improve interactive latency by optimizing send buffer handling. Note that this kernel setting is useful for HTTP/2 and may be detrimental to other applications, as it applies to all applications on the server.
