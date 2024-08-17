@@ -4,6 +4,13 @@
 
 HTTP/2 uses a single connection per host. Most of TCP tuning is no longer needed (e.g. `net.ipv4.tcp_wmem`).
 
+### High BDP link settings
+
+https://dropbox.tech/infrastructure/optimizing-web-servers-for-high-throughput-and-low-latency
+https://blog.cloudflare.com/the-story-of-one-latency-spike/
+https://blog.cloudflare.com/optimizing-tcp-for-high-throughput-and-low-latency
+https://cloud.google.com/compute/docs/networking/tcp-optimization-for-network-performance-in-gcp-and-hybrid
+
 ### Use BBR congestion control
 ```
 sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
