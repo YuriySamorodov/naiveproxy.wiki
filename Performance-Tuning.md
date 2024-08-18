@@ -1,6 +1,6 @@
 ## Linux kernel
 
-### Buffer sizes for large bandwidth-delay links
+### Window sizes for large bandwidth-delay links
 
 BDP (byte) = Link speed (bit/s) * RTT (s) / 8 (bit/byte). Under the default effect of `net.ipv4.tcp_adv_win_scale`, BDP * 2 should be a good setting for maximum receive buffer size. 
 
@@ -8,11 +8,10 @@ Example: Assuming 1Gbps link with 256ms RTT, it's a 32MiB maximum window size re
 * (Client only) `net.ipv4.tcp_rmem = 4096 131072 67108864`
 * (Server only) `net.ipv4.tcp_wmem = 4096 131072 67108864`.
 
-BBR should be able to auto-tune the window size to reduce bufferbloat.
+BBR should be able to auto-tune the window size to reduce bufferbloat. Assuming large download and small upload, client-side `net.ipv4.tcp_wmem` and server-side `net.ipv4.tcp_rmem` can be left as default. `net.core.rmem_max` and `net.core.wmem_max` are not used in window size auto-tuning and can be left as default.
 
-* https://blog.cloudflare.com/the-story-of-one-latency-spike/
+* https://blog.cloudflare.com/the-story-of-one-latency-spike/ tells us large buffer sizes are not always better.
 * https://blog.cloudflare.com/optimizing-tcp-for-high-throughput-and-low-latency
-* https://cloud.google.com/compute/docs/networking/tcp-optimization-for-network-performance-in-gcp-and-hybrid
 
 ### Use BBR congestion control
 ```
