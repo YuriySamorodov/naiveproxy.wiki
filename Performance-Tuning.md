@@ -1,6 +1,6 @@
 ## Linux kernel
 
-### High BDP link settings
+### Buffer sizes for large bandwidth-delay links
 
 BDP (byte) = Link speed (bit/s) * RTT (s) / 8 (bit/byte). Under the default effect of `net.ipv4.tcp_adv_win_scale`, BDP * 2 should be a good setting for maximum receive buffer size. 
 
