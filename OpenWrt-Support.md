@@ -1,4 +1,4 @@
-Tested on OpenWrt 23.05.0.
+Tested on OpenWrt 24.10.0.
 
 See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.org/docs/techref/targets/start for details.
 
@@ -6,6 +6,7 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 |---|---|---|
 | aarch64_cortex-a53 |Yes| bcm27xx/bcm2710 bcm4908/generic ipq807x/generic mediatek/filogic mediatek/mt7622 mvebu/cortexa53 **sunxi/cortexa53** |
 | aarch64_cortex-a72 |Yes| bcm27xx/bcm2711 **mvebu/cortexa72** |
+| aarch64_cortex-a76 |Yes| **bcm27xx/bcm2712** |
 | aarch64_generic |Yes| armsr/armv8 layerscape/armv8_64b octeontx/generic **rockchip/armv8** |
 | arc_archs |No (Chrome does not support ARC)| ~~archs38/generic~~ |
 | arm_arm1176jzf-s_vfp |Yes| **bcm27xx/bcm2708** |
@@ -22,8 +23,10 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | arm_fa526 |No (BoringSSL requires ARMv4T instead of ARMv4)| gemini/generic |
 | arm_mpcore |Yes| **oxnas/ox820** |
 | arm_xscale |Yes| **kirkwood/generic** |
+| armeb_xscale |No (Chrome does not support big-endian)| ixp4xx/generic |
 | i386_pentium-mmx |Supported as "x86", not i386| x86/geode x86/legacy |
 | i386_pentium4 |Supported as "x86", not i386| **x86/generic** |
+| loongarch64_generic |?| **loongarch64/generic** |
 | mips64_mips64r2 |No (Chrome does not support big-endian)| ~~malta/be64~~ |
 | mips64_octeonplus |No (Chrome does not support big-endian)| octeon/generic |
 | mips64el_mips64r2 |Missing OpenWrt SDK| ~~malta/le64~~ |
