@@ -26,7 +26,7 @@ See https://openwrt.org/docs/techref/instructionset/start and https://openwrt.or
 | armeb_xscale |No (Chrome does not support big-endian)| ixp4xx/generic |
 | i386_pentium-mmx |Supported as "x86", not i386| x86/geode x86/legacy |
 | i386_pentium4 |Supported as "x86", not i386| **x86/generic** |
-| loongarch64_generic |?| **loongarch64/generic** |
+| loongarch64_generic |Yes| **loongarch64/generic** |
 | mips64_mips64r2 |No (Chrome does not support big-endian)| ~~malta/be64~~ |
 | mips64_octeonplus |No (Chrome does not support big-endian)| octeon/generic |
 | mips64el_mips64r2 |Missing OpenWrt SDK| ~~malta/le64~~ |
