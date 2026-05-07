@@ -9,25 +9,25 @@ Manually install Caddy as a service on Linux with these instructions.
 Make Caddy executable and move caddy binary into your path, and place your Caddyfile under `/etc/caddy/`
 
 ```
-$ chmod +x caddy
-$ mv caddy /usr/bin/
+chmod +x caddy
+mv caddy /usr/bin/
 
-$ mkdir /etc/caddy
-$ mv Caddyfile /etc/caddy/
+mkdir /etc/caddy
+mv Caddyfile /etc/caddy/
 ```
 
 Test if it works:
 
 ```
-$ /usr/bin/caddy run --config /etc/caddy/Caddyfile
+/usr/bin/caddy run --config /etc/caddy/Caddyfile
 ```
 
 Create unique Linux group and user for caddy:
 
 ```
-$ groupadd --system caddy
+groupadd --system caddy
 
-$ useradd --system \
+useradd --system \
     --gid caddy \
     --create-home \
     --home-dir /var/lib/caddy \
@@ -66,20 +66,20 @@ WantedBy=multi-user.target
 After saving the service file, we can now start the caddy service with systemd:
 
 ```
-$ systemctl daemon-reload
-$ systemctl enable caddy
-$ systemctl start caddy
+systemctl daemon-reload
+systemctl enable caddy
+systemctl start caddy
 ```
 
 Check the current status:
 
 ```
-$ systemctl status caddy
+systemctl status caddy
 ```
 
 Reload caddy with changed config file:
 
 ```
-$ systemctl reload caddy
+systemctl reload caddy
 ```
 
