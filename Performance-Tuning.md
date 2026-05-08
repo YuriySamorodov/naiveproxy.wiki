@@ -18,14 +18,14 @@ BBR should be able to auto-tune the window size to reduce bufferbloat. Assuming 
 
 ### Use BBR congestion control
 ```
-sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
+$ sudo sysctl -w net.ipv4.tcp_congestion_control=bbr
 ```
 
 HTTP/2 uses a single connection per host. TCP tuning is no longer needed to reduce bufferbloat.
 
 ### Turn off tcp_slow_start_after_idle
 ```
-sudo sysctl -w net.ipv4.tcp_slow_start_after_idle=0
+$ sudo sysctl -w net.ipv4.tcp_slow_start_after_idle=0
 ```
 This setting can improve persistent single connection performance slightly.
 
@@ -35,7 +35,7 @@ This setting can improve persistent single connection performance slightly.
 
 ### (Server only) Consider setting tcp_notsent_lowat
 ```
-sudo sysctl -w net.ipv4.tcp_notsent_lowat=131072
+$ sudo sysctl -w net.ipv4.tcp_notsent_lowat=131072
 ```
 
 This setting can improve interactive latency by optimizing send buffer handling. Note that this kernel setting is useful for HTTP/2 and may be detrimental to other applications, as it applies to all applications on the server.
@@ -63,12 +63,12 @@ Note: This is a browser setting, not applicable to any proxies.
 
 * For Chromium on Linux:
 ```
-sudo mkdir -p /etc/chromium/policies/managed
-echo '{ "MaxConnectionsPerProxy": 99 }' | sudo tee /etc/chromium/policies/managed/proxy.json
+$ sudo mkdir -p /etc/chromium/policies/managed
+$ echo '{ "MaxConnectionsPerProxy": 99 }' | sudo tee /etc/chromium/policies/managed/proxy.json
 ```
 * For Chrome on macOS:
 ```
-defaults write com.google.Chrome MaxConnectionsPerProxy -int 99
+$ defaults write com.google.Chrome MaxConnectionsPerProxy -int 99
 ```
 and restart Chrome to update the policy.
 
